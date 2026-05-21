@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Countdown Checker</title>
+</head>
+<body>
+    <h1>Birthday Countdown Checker</h1>
+    <p id="countdown"></p>
+
+    <script>
+        function calculateCountdown() {
+            const today = new Date();
+            const currentYear = today.getFullYear();
+            const birthday = new Date(currentYear, 0, 24); // January 24th
+
+            if (today > birthday) {
+                birthday.setFullYear(currentYear + 1); // Set to next year if birthday has passed
+            }
+
+            const timeDifference = birthday - today;
+            const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerText = `Time until my birthday: ${days} days, ${hours} hours, ${minutes} minutes, and ${seconds} seconds.`;
+        }
+
+        setInterval(calculateCountdown, 1000);
+        calculateCountdown(); // Initial call to display countdown immediately
+    </script>
+    
+</body>
+</html>

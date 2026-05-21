@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class in JavaScript</title>
+</head>
+<body>
+    <h1>Class in JavaScript</h1>
+    <p>In JavaScript, a class is a blueprint for creating objects. It encapsulates data and functions that operate on that data. Here's an example of how to define and use a class in JavaScript:</p>
+
+    <script>
+        // Define a class called Person
+        class Person {
+            constructor(name, age) {
+                this.name = name; // Property to store the person's name
+                this.age = age;   // Property to store the person's age
+            }
+
+            // Method to display the person's information
+            displayInfo() {
+                console.log(`Name: ${this.name}, Age: ${this.age}`);
+            }
+        }
+
+        // Create an instance of the Person class
+        const person1 = new Person("Alice", 30);
+        const person2 = new Person("Bob", 25);
+
+        // Call the displayInfo method for each person
+        person1.displayInfo(); // Output: Name: Alice, Age: 30
+        person2.displayInfo(); // Output: Name: Bob, Age: 25
+    </script>
+    
+</body>
+</html>
